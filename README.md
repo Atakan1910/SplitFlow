@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# SplitFlow — Akıllı Grup Harcama & Borç Sadeleştirme Uygulaması
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Grup içi ortak harcamaları **kuruş (integer) hassasiyetiyle** takip eden, karmaşık alacak/borç ağını **Greedy Min-Transfer** algoritmasıyla minimum ödeme sayısına indirgeyen ve sunucusuz olarak **URL hash** üzerinden paylaşılabilen TypeScript web uygulaması.
 
-Currently, two official plugins are available:
+**Canlı Demo:** [https://atakan1910.github.io/SplitFlow/](https://atakan1910.github.io/SplitFlow/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Öne Çıkan Özellikler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Sıfır Kayan Nokta (Floating-Point) Hatası:** Tüm tutar ve bahşiş hesaplamaları tam sayı kuruş (`amountInKurus`, `tipInKurus`) üzerinden yürütülür (`src/utils/currency.ts`).
+- **Minimum Transfer Borç Sadeleştirme:** Her katılımcının net bakiyesi hesaplanır; en yüksek borçlu ile en yüksek alacaklı eşleştirilerek grup içindeki toplam transfer sayısı en aza indirilir (`src/utils/debtSimplifier.ts`).
+- **Sunucusuz URL State Paylaşımı:** Grup verisi `TextEncoder` (UTF-8) + Base64 kodlamasıyla `#data=...` URL hash'ine dönüştürülerek tek linkle paylaşılır (`src/utils/urlState.ts`).
+- **Çoklu Grup, KPI Kartları & Bakiye Grafiği:** Grup seçimi, katılımcı yönetimi, özet KPI kartları (`KpiCards.tsx`), görsel bakiye grafiği (`BalanceBarChart.tsx`) ve dışa aktarma desteği (`exportUtils.ts`).
 
-## Expanding the Oxlint configuration
+## Teknoloji Yığını
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- **React 19** & **TypeScript**
+- **Vite 8** & **Tailwind CSS v4**
+- **Lucide React** (İkon seti)
+- **Oxlint** (Hızlı statik kod analizi)
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Kurulum ve Çalıştırma
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Doğrulama Komutları
+
+```bash
+npm run lint
+npm run build
+```
